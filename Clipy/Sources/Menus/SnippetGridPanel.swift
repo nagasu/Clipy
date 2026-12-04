@@ -56,7 +56,10 @@ final class SnippetGridPanel: NSPanel {
         let contentHeight = NSHostingView(rootView: content.frame(width: width)).fittingSize.height
         let height = min(ceil(contentHeight), bounds.height * 0.8)
 
-        contentView = NSHostingView(rootView: SnippetGridContainer(content: content))
+        let hostingView = NSHostingView(rootView: SnippetGridContainer(content: content))
+        // By default the hosting view resizes the panel to the ScrollView's narrow ideal size; keep the size computed here.
+        hostingView.sizingOptions = []
+        contentView = hostingView
         let origin = NSPoint(
             x: min(max(point.x, bounds.minX), bounds.maxX - width),
             y: min(max(point.y - height, bounds.minY), bounds.maxY - height)
