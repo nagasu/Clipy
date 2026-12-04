@@ -40,6 +40,8 @@ final class SnippetGridPanel: NSPanel {
         isExcludedFromWindowsMenu = true
         isReleasedWhenClosed = false
         becomesKeyOnlyIfNeeded = false
+        // Card hover highlights need mouse-moved events while Clipy is inactive.
+        acceptsMouseMovedEvents = true
     }
 
     func present(folders: [SnippetFolderDetail], at point: NSPoint = NSEvent.mouseLocation) {
@@ -145,42 +147,90 @@ private struct SnippetGridView: View {
     let sections: [SnippetGridSection]
     let onSelect: (Snippet.ID) -> Void
 
-    private let columns = [GridItem(.adaptive(minimum: 130), spacing: 6, alignment: .leading)]
+    private static let palette: [Color] = [.blue, .purple, .pink, .orange, .green, .teal, .indigo, .mint]
+    private let columns = [GridItem(.adaptive(minimum: 150), spacing: 8, alignment: .leading)]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            ForEach(sections) { section in
-                VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 14) {
+            ForEach(Array(sections.enumerated()), id: \.element.id) { offset, section in
+                let tint = section.title == nil ? Color.accentColor : Self.palette[offset % Self.palette.count]
+                VStack(alignment: .leading, spacing: 6) {
                     if let title = section.title {
-                        Text(title)
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(.secondary)
+                        SnippetGridSectionHeader(title: title, tint: tint)
                     }
-                    LazyVGrid(columns: columns, alignment: .leading, spacing: 6) {
+                    LazyVGrid(columns: columns, alignment: .leading, spacing: 8) {
                         ForEach(section.snippets) { snippet in
-                            SnippetGridButton(snippet: snippet) { onSelect(snippet.id) }
+                            SnippetGridCard(snippet: snippet, tint: tint) { onSelect(snippet.id) }
                         }
                     }
                 }
             }
         }
-        .padding(12)
+        .padding(14)
     }
 }
 
-private struct SnippetGridButton: View {
+private struct SnippetGridSectionHeader: View {
+    let title: String
+    let tint: Color
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Image(systemName: "folder.fill")
+                .foregroundStyle(tint)
+            Text(title)
+                .font(.subheadline.weight(.semibold))
+        }
+    }
+}
+
+private struct SnippetGridCard: View {
     let snippet: Snippet
+    let tint: Color
     let action: () -> Void
+
+    @State private var isHovered = false
+
+    /// The first line of the content, shown only when it adds something to the title.
+    private var preview: String? {
+        let firstLine = snippet.content
+            .split(whereSeparator: \.isNewline)
+            .first
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+        guard let firstLine, !firstLine.isEmpty, firstLine != snippet.title else { return nil }
+        return firstLine
+    }
 
     var body: some View {
         Button(action: action) {
-            Text(snippet.title)
-                .lineLimit(1)
+            HStack(spacing: 8) {
+                RoundedRectangle(cornerRadius: 1.5)
+                    .fill(tint)
+                    .frame(width: 3)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(snippet.title)
+                        .font(.body.weight(.medium))
+                        .lineLimit(1)
+                    if let preview {
+                        Text(preview)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                    }
+                }
                 .truncationMode(.tail)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                Spacer(minLength: 0)
+            }
+            .padding(.vertical, 7)
+            .padding(.horizontal, 8)
+            .frame(maxWidth: .infinity, minHeight: 34, alignment: .leading)
+            .background(tint.opacity(isHovered ? 0.22 : 0.09), in: RoundedRectangle(cornerRadius: 8))
+            .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(tint.opacity(isHovered ? 0.6 : 0.22)))
+            .contentShape(RoundedRectangle(cornerRadius: 8))
         }
-        .buttonStyle(.bordered)
-        .controlSize(.large)
+        .buttonStyle(.plain)
+        .onHover { isHovered = $0 }
+        .animation(.easeOut(duration: 0.12), value: isHovered)
         .help(snippet.toolTip ?? "")
     }
 }
