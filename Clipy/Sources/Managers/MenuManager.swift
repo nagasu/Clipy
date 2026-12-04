@@ -21,6 +21,9 @@ final class MenuManager: NSObject {
     // MARK: - Properties
     @MainActor private var preparedMenus: [MenuType: NSMenu] = [:]
     @MainActor private var searchMenu: AlternaiveSearchMenu?
+    @MainActor private lazy var snippetGridPanel = SnippetGridPanel { [pasteService] id in
+        pasteService.paste(id: id)
+    }
     @MainActor private lazy var statusBarItem: NSStatusItem = {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         item.button?.toolTip = Bundle.main.appName
@@ -33,6 +36,8 @@ final class MenuManager: NSObject {
     private var pasteboardHistoryRepository
     @Dependency(\.snippetRepository)
     private var snippetRepository
+    @Dependency(\.pasteService)
+    private var pasteService
     @Dependency(\.mainQueue)
     private var mainQueue
     private var cancellables: Set<AnyCancellable> = []
@@ -75,6 +80,11 @@ final class MenuManager: NSObject {
 extension MenuManager {
     @MainActor
     func popUpMenu(_ type: MenuType) {
+        if type == .snippet {
+            searchMenu?.dismiss()
+            snippetGridPanel.present(folders: snippetFolderDetails)
+            return
+        }
         popUpMenu(preparedMenus[type], scope: .menu(type))
     }
 
