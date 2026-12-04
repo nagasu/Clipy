@@ -18,6 +18,7 @@
 		C50D1A013021000100000003 /* MonospacedDigitFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C50D1A013021000100000004 /* MonospacedDigitFormatter.swift */; };
 		C522FB952FCBD6AA00E61800 /* PasteboardAvailableType.swift in Sources */ = {isa = PBXBuildFile; fileRef = C522FB942FCBD69A00E61800 /* PasteboardAvailableType.swift */; };
 		C522FB992FCC019100E61800 /* PasteboardAvailableTypeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C522FB982FCC019100E61800 /* PasteboardAvailableTypeTests.swift */; };
+		C1A9D0000000000000000004 /* SnippetGridSectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A9D0000000000000000003 /* SnippetGridSectionTests.swift */; };
 		C52D212A301D9718009D832A /* AppMigrator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C52D2129301D9717009D832A /* AppMigrator.swift */; };
 		C52D212C301D9746009D832A /* AppMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = C52D212B301D9742009D832A /* AppMigration.swift */; };
 		C52D2133301DB500009D832A /* AppMigratorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C52D2134301DB500009D832A /* AppMigratorTests.swift */; };
@@ -142,6 +143,7 @@
 		FC12098A36B73A0000000082 /* AlternaiveSearchMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC12098A36B73A0000000081 /* AlternaiveSearchMenu.swift */; };
 		FC12098A36B73A000000008A /* AlternativeMenuExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC12098A36B73A0000000089 /* AlternativeMenuExtensions.swift */; };
 		FC12098A36B73A0000000092 /* NSMenuBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC12098A36B73A0000000091 /* NSMenuBuilder.swift */; };
+		C1A9D0000000000000000002 /* SnippetGridPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A9D0000000000000000001 /* SnippetGridPanel.swift */; };
 		FC12098A36B73A0000000094 /* AlternativeMenuBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC12098A36B73A0000000093 /* AlternativeMenuBuilder.swift */; };
 		FC67F161B362841689D6B78A /* ClipboardTypeSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3953EC7B9131A8084AE65BA5 /* ClipboardTypeSettingsView.swift */; };
 /* End PBXBuildFile section */
@@ -186,6 +188,7 @@
 		C5208B8E2FC6E8B000BC4568 /* CodeSigning-AdHoc.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "CodeSigning-AdHoc.xcconfig"; sourceTree = "<group>"; };
 		C522FB942FCBD69A00E61800 /* PasteboardAvailableType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteboardAvailableType.swift; sourceTree = "<group>"; };
 		C522FB982FCC019100E61800 /* PasteboardAvailableTypeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteboardAvailableTypeTests.swift; sourceTree = "<group>"; };
+		C1A9D0000000000000000003 /* SnippetGridSectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnippetGridSectionTests.swift; sourceTree = "<group>"; };
 		C52D2129301D9717009D832A /* AppMigrator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppMigrator.swift; sourceTree = "<group>"; };
 		C52D212B301D9742009D832A /* AppMigration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppMigration.swift; sourceTree = "<group>"; };
 		C52D2134301DB500009D832A /* AppMigratorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppMigratorTests.swift; sourceTree = "<group>"; };
@@ -289,6 +292,7 @@
 		FC12098A36B73A0000000081 /* AlternaiveSearchMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlternaiveSearchMenu.swift; sourceTree = "<group>"; };
 		FC12098A36B73A0000000089 /* AlternativeMenuExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlternativeMenuExtensions.swift; sourceTree = "<group>"; };
 		FC12098A36B73A0000000091 /* NSMenuBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NSMenuBuilder.swift; sourceTree = "<group>"; };
+		C1A9D0000000000000000001 /* SnippetGridPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnippetGridPanel.swift; sourceTree = "<group>"; };
 		FC12098A36B73A0000000093 /* AlternativeMenuBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlternativeMenuBuilder.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -535,6 +539,7 @@
 			isa = PBXGroup;
 			children = (
 				C522FB982FCC019100E61800 /* PasteboardAvailableTypeTests.swift */,
+				C1A9D0000000000000000003 /* SnippetGridSectionTests.swift */,
 				C5A900053035000100000001 /* PasteboardTypeSettingsTests.swift */,
 				C571000B2FCEB03000C8F965 /* PasteboardContentTests.swift */,
 			);
@@ -853,6 +858,7 @@
 				FC12098A36B73A0000000091 /* NSMenuBuilder.swift */,
 				FC12098A36B73A0000000093 /* AlternativeMenuBuilder.swift */,
 				FC12098A36B73A0000000081 /* AlternaiveSearchMenu.swift */,
+				C1A9D0000000000000000001 /* SnippetGridPanel.swift */,
 			);
 			path = Menus;
 			sourceTree = "<group>";
@@ -1087,6 +1093,7 @@
 				FC12098A36B73A0000000094 /* AlternativeMenuBuilder.swift in Sources */,
 				FC12098A36B73A0000000092 /* NSMenuBuilder.swift in Sources */,
 				FC12098A36B73A0000000082 /* AlternaiveSearchMenu.swift in Sources */,
+				C1A9D0000000000000000002 /* SnippetGridPanel.swift in Sources */,
 				EDF1B70A411D49EC87C03090 /* AlternativeMenuSearchBar.swift in Sources */,
 				18BEECEE03EB48DA8046CE39 /* MenuSearchScope.swift in Sources */,
 				FC12098A36B73A000000008A /* AlternativeMenuExtensions.swift in Sources */,
@@ -1147,6 +1154,7 @@
 				C57100052FCEB01000C8F965 /* PasteboardHistoryRepositoryTests.swift in Sources */,
 				C50767032FDA7B52004EF448 /* SQLiteDataDatabase+TriggerTests.swift in Sources */,
 				C522FB992FCC019100E61800 /* PasteboardAvailableTypeTests.swift in Sources */,
+				C1A9D0000000000000000004 /* SnippetGridSectionTests.swift in Sources */,
 				C5A900063035000100000001 /* PasteboardTypeSettingsTests.swift in Sources */,
 				C57100012FCAE00000C8F965 /* SnippetRepositoryTests.swift in Sources */,
 			);

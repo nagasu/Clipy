@@ -102,7 +102,7 @@ extension PasteService {
         )
     }
 
-    func paste(id: Snippet.ID) {
+    func paste(id: Snippet.ID, pressesReturn: Bool = false) {
         guard let snippet = snippetRepository.fetchSnippet(id: id), snippet.isEnabled else {
             NSSound.beep()
             return
@@ -110,7 +110,8 @@ extension PasteService {
         paste(
             copyToPasteboard: { [weak self] pasteboard in
                 self?.write(snippet.content, to: pasteboard)
-            }
+            },
+            pressesReturn: pressesReturn
         )
     }
 
@@ -122,7 +123,7 @@ extension PasteService {
 
 @MainActor
 private extension PasteService {
-    func paste(copyToPasteboard: @escaping (any PasteboardProtocol) -> Void) {
+    func paste(copyToPasteboard: @escaping (any PasteboardProtocol) -> Void, pressesReturn: Bool = false) {
         guard pastesAutomatically && Accessibility.isAccessibilityEnabled(isPrompt: false) else {
             clipService.withPasteboardMonitoringPaused(copyToPasteboard)
             if pastesAutomatically {
@@ -136,7 +137,19 @@ private extension PasteService {
                 copyToPasteboard(pasteboard)
                 self.postPasteShortcut()
             }
+            guard pressesReturn else { return }
+            // Some apps insert pasted text asynchronously; wait so Return does not submit before the text arrives.
+            DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(150)) { [weak self] in
+                self?.postReturnKey()
+            }
         }
+    }
+
+    func postReturnKey() {
+        let source = CGEventSource(stateID: .combinedSessionState)
+        let keyCode = Sauce.shared.keyCode(for: .return)
+        CGEvent(keyboardEventSource: source, virtualKey: keyCode, keyDown: true)?.post(tap: .cgAnnotatedSessionEventTap)
+        CGEvent(keyboardEventSource: source, virtualKey: keyCode, keyDown: false)?.post(tap: .cgAnnotatedSessionEventTap)
     }
 
     func postPasteShortcut() {
