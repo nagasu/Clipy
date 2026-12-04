@@ -21,8 +21,8 @@ final class MenuManager: NSObject {
     // MARK: - Properties
     @MainActor private var preparedMenus: [MenuType: NSMenu] = [:]
     @MainActor private var searchMenu: AlternaiveSearchMenu?
-    @MainActor private lazy var snippetGridPanel = SnippetGridPanel { [pasteService] id in
-        pasteService.paste(id: id)
+    @MainActor private lazy var snippetGridPanel = SnippetGridPanel { [pasteService] id, pressesReturn in
+        pasteService.paste(id: id, pressesReturn: pressesReturn)
     }
     @MainActor private lazy var statusBarItem: NSStatusItem = {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)

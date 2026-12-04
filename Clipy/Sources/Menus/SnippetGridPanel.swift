@@ -18,13 +18,14 @@ final class SnippetGridPanel: NSPanel {
     private static let panelWidth: CGFloat = 720
     private static let screenEdgeInset: CGFloat = 8
 
-    private let onSelect: (Snippet.ID) -> Void
+    /// Receives the chosen snippet and whether Return should follow the paste.
+    private let onSelect: (Snippet.ID, Bool) -> Void
     private var outsideClickMonitor: Any?
 
     override var canBecomeKey: Bool { true }
     override var canBecomeMain: Bool { false }
 
-    init(onSelect: @escaping (Snippet.ID) -> Void) {
+    init(onSelect: @escaping (Snippet.ID, Bool) -> Void) {
         self.onSelect = onSelect
         super.init(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         isFloatingPanel = true
@@ -53,7 +54,9 @@ final class SnippetGridPanel: NSPanel {
         }
         let bounds = screen.visibleFrame.insetBy(dx: Self.screenEdgeInset, dy: Self.screenEdgeInset)
         let width = min(Self.panelWidth, bounds.width)
-        let content = SnippetGridView(sections: sections) { [weak self] id in self?.select(id) }
+        let content = SnippetGridView(sections: sections) { [weak self] id, pressesReturn in
+            self?.select(id, pressesReturn: pressesReturn)
+        }
         // A ScrollView reports no intrinsic height, so measure the content alone at the panel width.
         let contentHeight = NSHostingView(rootView: content.frame(width: width)).fittingSize.height
         let height = min(ceil(contentHeight), bounds.height * 0.8)
@@ -87,10 +90,10 @@ final class SnippetGridPanel: NSPanel {
         dismiss()
     }
 
-    private func select(_ id: Snippet.ID) {
+    private func select(_ id: Snippet.ID, pressesReturn: Bool) {
         // Hide first so keyboard focus returns to the frontmost app before the paste shortcut is posted.
         dismiss()
-        onSelect(id)
+        onSelect(id, pressesReturn)
     }
 
     private func startMonitoringOutsideClicks() {
@@ -145,7 +148,7 @@ private struct SnippetGridContainer: View {
 
 private struct SnippetGridView: View {
     let sections: [SnippetGridSection]
-    let onSelect: (Snippet.ID) -> Void
+    let onSelect: (Snippet.ID, Bool) -> Void
 
     private static let palette: [Color] = [.blue, .purple, .pink, .orange, .green, .teal, .indigo, .mint]
     private let columns = [GridItem(.adaptive(minimum: 170), spacing: 8, alignment: .leading)]
@@ -160,7 +163,9 @@ private struct SnippetGridView: View {
                     }
                     LazyVGrid(columns: columns, alignment: .leading, spacing: 8) {
                         ForEach(section.snippets) { snippet in
-                            SnippetGridCard(snippet: snippet, tint: tint) { onSelect(snippet.id) }
+                            SnippetGridCard(snippet: snippet, tint: tint) { pressesReturn in
+                                onSelect(snippet.id, pressesReturn)
+                            }
                         }
                     }
                 }
@@ -187,9 +192,10 @@ private struct SnippetGridSectionHeader: View {
 private struct SnippetGridCard: View {
     let snippet: Snippet
     let tint: Color
-    let action: () -> Void
+    let action: (_ pressesReturn: Bool) -> Void
 
     @State private var isHovered = false
+    @State private var isReturnHovered = false
 
     /// The first line of the content, shown only when it adds something to the title.
     private var preview: String? {
@@ -202,7 +208,19 @@ private struct SnippetGridCard: View {
     }
 
     var body: some View {
-        Button(action: action) {
+        HStack(spacing: 0) {
+            pasteButton
+            returnButton
+        }
+        .frame(maxWidth: .infinity, minHeight: 38)
+        .background(tint.opacity(isHovered ? 0.22 : 0.09), in: RoundedRectangle(cornerRadius: 8))
+        .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(tint.opacity(isHovered ? 0.6 : 0.22)))
+        .onHover { isHovered = $0 }
+        .animation(.easeOut(duration: 0.12), value: isHovered)
+    }
+
+    private var pasteButton: some View {
+        Button { action(false) } label: {
             HStack(spacing: 8) {
                 RoundedRectangle(cornerRadius: 1.5)
                     .fill(tint)
@@ -222,15 +240,28 @@ private struct SnippetGridCard: View {
                 Spacer(minLength: 0)
             }
             .padding(.vertical, 7)
-            .padding(.horizontal, 8)
-            .frame(maxWidth: .infinity, minHeight: 38, alignment: .leading)
-            .background(tint.opacity(isHovered ? 0.22 : 0.09), in: RoundedRectangle(cornerRadius: 8))
-            .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(tint.opacity(isHovered ? 0.6 : 0.22)))
-            .contentShape(RoundedRectangle(cornerRadius: 8))
+            .padding(.leading, 8)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .onHover { isHovered = $0 }
-        .animation(.easeOut(duration: 0.12), value: isHovered)
         .help(snippet.toolTip ?? "")
+    }
+
+    private var returnButton: some View {
+        Button { action(true) } label: {
+            Image(systemName: "return")
+                .font(.body.weight(.semibold))
+                .foregroundStyle(isReturnHovered ? tint : .secondary)
+                .frame(width: 26, height: 26)
+                .background(tint.opacity(isReturnHovered ? 0.25 : 0), in: RoundedRectangle(cornerRadius: 6))
+                .padding(.horizontal, 5)
+                .frame(maxHeight: .infinity)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .onHover { isReturnHovered = $0 }
+        .help("Paste and press Return")
+        .accessibilityLabel("Paste and press Return")
     }
 }
