@@ -148,7 +148,7 @@ private struct SnippetGridView: View {
     let onSelect: (Snippet.ID) -> Void
 
     private static let palette: [Color] = [.blue, .purple, .pink, .orange, .green, .teal, .indigo, .mint]
-    private let columns = [GridItem(.adaptive(minimum: 150), spacing: 8, alignment: .leading)]
+    private let columns = [GridItem(.adaptive(minimum: 170), spacing: 8, alignment: .leading)]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -179,7 +179,7 @@ private struct SnippetGridSectionHeader: View {
             Image(systemName: "folder.fill")
                 .foregroundStyle(tint)
             Text(title)
-                .font(.subheadline.weight(.semibold))
+                .font(.headline)
         }
     }
 }
@@ -209,11 +209,11 @@ private struct SnippetGridCard: View {
                     .frame(width: 3)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(snippet.title)
-                        .font(.body.weight(.medium))
+                        .font(.title3.weight(.medium))
                         .lineLimit(1)
                     if let preview {
                         Text(preview)
-                            .font(.caption)
+                            .font(.subheadline)
                             .foregroundStyle(.secondary)
                             .lineLimit(1)
                     }
@@ -223,7 +223,7 @@ private struct SnippetGridCard: View {
             }
             .padding(.vertical, 7)
             .padding(.horizontal, 8)
-            .frame(maxWidth: .infinity, minHeight: 34, alignment: .leading)
+            .frame(maxWidth: .infinity, minHeight: 38, alignment: .leading)
             .background(tint.opacity(isHovered ? 0.22 : 0.09), in: RoundedRectangle(cornerRadius: 8))
             .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(tint.opacity(isHovered ? 0.6 : 0.22)))
             .contentShape(RoundedRectangle(cornerRadius: 8))
