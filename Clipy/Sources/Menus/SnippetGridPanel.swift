@@ -195,7 +195,7 @@ private struct SnippetGridCard: View {
     let action: (_ pressesReturn: Bool) -> Void
 
     @State private var isHovered = false
-    @State private var isReturnHovered = false
+    @State private var isPasteOnlyHovered = false
 
     /// The first line of the content, shown only when it adds something to the title.
     private var preview: String? {
@@ -209,8 +209,8 @@ private struct SnippetGridCard: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            pasteButton
-            returnButton
+            pasteAndReturnButton
+            pasteOnlyButton
         }
         .frame(maxWidth: .infinity, minHeight: 38)
         .background(tint.opacity(isHovered ? 0.22 : 0.09), in: RoundedRectangle(cornerRadius: 8))
@@ -219,8 +219,8 @@ private struct SnippetGridCard: View {
         .animation(.easeOut(duration: 0.12), value: isHovered)
     }
 
-    private var pasteButton: some View {
-        Button { action(false) } label: {
+    private var pasteAndReturnButton: some View {
+        Button { action(true) } label: {
             HStack(spacing: 8) {
                 RoundedRectangle(cornerRadius: 1.5)
                     .fill(tint)
@@ -248,20 +248,20 @@ private struct SnippetGridCard: View {
         .help(snippet.toolTip ?? "")
     }
 
-    private var returnButton: some View {
-        Button { action(true) } label: {
-            Image(systemName: "return")
+    private var pasteOnlyButton: some View {
+        Button { action(false) } label: {
+            Image(systemName: "doc.on.clipboard")
                 .font(.body.weight(.semibold))
-                .foregroundStyle(isReturnHovered ? tint : .secondary)
+                .foregroundStyle(isPasteOnlyHovered ? tint : .secondary)
                 .frame(width: 26, height: 26)
-                .background(tint.opacity(isReturnHovered ? 0.25 : 0), in: RoundedRectangle(cornerRadius: 6))
+                .background(tint.opacity(isPasteOnlyHovered ? 0.25 : 0), in: RoundedRectangle(cornerRadius: 6))
                 .padding(.horizontal, 5)
                 .frame(maxHeight: .infinity)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .onHover { isReturnHovered = $0 }
-        .help("Paste and press Return")
-        .accessibilityLabel("Paste and press Return")
+        .onHover { isPasteOnlyHovered = $0 }
+        .help("Paste without pressing Return")
+        .accessibilityLabel("Paste without pressing Return")
     }
 }
