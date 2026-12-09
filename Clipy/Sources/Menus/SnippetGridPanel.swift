@@ -20,12 +20,17 @@ final class SnippetGridPanel: NSPanel {
 
     /// Receives the chosen snippet and whether Return should follow the paste.
     private let onSelect: (Snippet.ID, Bool) -> Void
+    private let usageStore: CodexBarUsageStore
     private var outsideClickMonitor: Any?
 
     override var canBecomeKey: Bool { true }
     override var canBecomeMain: Bool { false }
 
-    init(onSelect: @escaping (Snippet.ID, Bool) -> Void) {
+    init(
+        usageStore: CodexBarUsageStore? = nil,
+        onSelect: @escaping (Snippet.ID, Bool) -> Void
+    ) {
+        self.usageStore = usageStore ?? CodexBarUsageStore()
         self.onSelect = onSelect
         super.init(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         isFloatingPanel = true
@@ -45,6 +50,10 @@ final class SnippetGridPanel: NSPanel {
         acceptsMouseMovedEvents = true
     }
 
+    func prepareUsageCache() {
+        usageStore.refreshIfNeeded()
+    }
+
     func present(folders: [SnippetFolderDetail], at point: NSPoint = NSEvent.mouseLocation) {
         let sections = SnippetGridSection.make(from: folders, topLevelFolderTitle: Self.topLevelFolderTitle)
         guard !sections.isEmpty,
@@ -52,16 +61,20 @@ final class SnippetGridPanel: NSPanel {
             NSSound.beep()
             return
         }
+        usageStore.refreshIfNeeded()
+
         let bounds = screen.visibleFrame.insetBy(dx: Self.screenEdgeInset, dy: Self.screenEdgeInset)
         let width = min(Self.panelWidth, bounds.width)
+        let header = CodexBarUsageHeaderView(store: usageStore)
         let content = SnippetGridView(sections: sections) { [weak self] id, pressesReturn in
             self?.select(id, pressesReturn: pressesReturn)
         }
-        // A ScrollView reports no intrinsic height, so measure the content alone at the panel width.
+        // A ScrollView reports no intrinsic height, so measure the header and grid alone at the panel width.
+        let headerHeight = NSHostingView(rootView: header.frame(width: width)).fittingSize.height
         let contentHeight = NSHostingView(rootView: content.frame(width: width)).fittingSize.height
-        let height = min(ceil(contentHeight), bounds.height * 0.8)
+        let height = min(ceil(headerHeight + 1 + contentHeight), bounds.height * 0.8)
 
-        let hostingView = NSHostingView(rootView: SnippetGridContainer(content: content))
+        let hostingView = NSHostingView(rootView: SnippetGridContainer(header: header, content: content))
         // By default the hosting view resizes the panel to the ScrollView's narrow ideal size; keep the size computed here.
         hostingView.sizingOptions = []
         contentView = hostingView
@@ -135,11 +148,16 @@ struct SnippetGridSection: Identifiable, Equatable {
 }
 
 private struct SnippetGridContainer: View {
+    let header: CodexBarUsageHeaderView
     let content: SnippetGridView
 
     var body: some View {
-        ScrollView {
-            content
+        VStack(spacing: 0) {
+            header
+            Divider()
+            ScrollView {
+                content
+            }
         }
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 10))
         .clipShape(RoundedRectangle(cornerRadius: 10))

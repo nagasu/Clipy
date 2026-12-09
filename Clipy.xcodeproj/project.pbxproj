@@ -19,6 +19,10 @@
 		C522FB952FCBD6AA00E61800 /* PasteboardAvailableType.swift in Sources */ = {isa = PBXBuildFile; fileRef = C522FB942FCBD69A00E61800 /* PasteboardAvailableType.swift */; };
 		C522FB992FCC019100E61800 /* PasteboardAvailableTypeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C522FB982FCC019100E61800 /* PasteboardAvailableTypeTests.swift */; };
 		C1A9D0000000000000000004 /* SnippetGridSectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A9D0000000000000000003 /* SnippetGridSectionTests.swift */; };
+		C1A9D0000000000000000012 /* CodexBarUsage.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A9D0000000000000000011 /* CodexBarUsage.swift */; };
+		C1A9D0000000000000000014 /* CodexBarUsageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A9D0000000000000000013 /* CodexBarUsageService.swift */; };
+		C1A9D0000000000000000016 /* CodexBarUsageHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A9D0000000000000000015 /* CodexBarUsageHeaderView.swift */; };
+		C1A9D0000000000000000018 /* CodexBarUsageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A9D0000000000000000017 /* CodexBarUsageTests.swift */; };
 		C52D212A301D9718009D832A /* AppMigrator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C52D2129301D9717009D832A /* AppMigrator.swift */; };
 		C52D212C301D9746009D832A /* AppMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = C52D212B301D9742009D832A /* AppMigration.swift */; };
 		C52D2133301DB500009D832A /* AppMigratorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C52D2134301DB500009D832A /* AppMigratorTests.swift */; };
@@ -189,6 +193,10 @@
 		C522FB942FCBD69A00E61800 /* PasteboardAvailableType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteboardAvailableType.swift; sourceTree = "<group>"; };
 		C522FB982FCC019100E61800 /* PasteboardAvailableTypeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteboardAvailableTypeTests.swift; sourceTree = "<group>"; };
 		C1A9D0000000000000000003 /* SnippetGridSectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnippetGridSectionTests.swift; sourceTree = "<group>"; };
+		C1A9D0000000000000000011 /* CodexBarUsage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodexBarUsage.swift; sourceTree = "<group>"; };
+		C1A9D0000000000000000013 /* CodexBarUsageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodexBarUsageService.swift; sourceTree = "<group>"; };
+		C1A9D0000000000000000015 /* CodexBarUsageHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodexBarUsageHeaderView.swift; sourceTree = "<group>"; };
+		C1A9D0000000000000000017 /* CodexBarUsageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodexBarUsageTests.swift; sourceTree = "<group>"; };
 		C52D2129301D9717009D832A /* AppMigrator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppMigrator.swift; sourceTree = "<group>"; };
 		C52D212B301D9742009D832A /* AppMigration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppMigration.swift; sourceTree = "<group>"; };
 		C52D2134301DB500009D832A /* AppMigratorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppMigratorTests.swift; sourceTree = "<group>"; };
@@ -375,6 +383,7 @@
 			isa = PBXGroup;
 			children = (
 				3E46F859637D49D9A7DC4D46 /* AlternativeMenuSearchBar.swift */,
+				C1A9D0000000000000000015 /* CodexBarUsageHeaderView.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -540,6 +549,7 @@
 			children = (
 				C522FB982FCC019100E61800 /* PasteboardAvailableTypeTests.swift */,
 				C1A9D0000000000000000003 /* SnippetGridSectionTests.swift */,
+				C1A9D0000000000000000017 /* CodexBarUsageTests.swift */,
 				C5A900053035000100000001 /* PasteboardTypeSettingsTests.swift */,
 				C571000B2FCEB03000C8F965 /* PasteboardContentTests.swift */,
 			);
@@ -657,6 +667,7 @@
 				FA0D5CE71DDCC61600AC9052 /* ClipService.swift */,
 				FAE911B81DE045E2008A4BEC /* HotKeyService.swift */,
 				FAC0DCF01DE576F300309C49 /* PasteService.swift */,
+				C1A9D0000000000000000013 /* CodexBarUsageService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -735,6 +746,7 @@
 				C5700B3E2FC40ABF00C8F965 /* DraggedData.swift */,
 				C5700B3F2FC40ABF00C8F965 /* SnippetFolderDetail.swift */,
 				647E212B366446A64D41D182 /* HistoryClearInterval.swift */,
+				C1A9D0000000000000000011 /* CodexBarUsage.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -1094,6 +1106,9 @@
 				FC12098A36B73A0000000092 /* NSMenuBuilder.swift in Sources */,
 				FC12098A36B73A0000000082 /* AlternaiveSearchMenu.swift in Sources */,
 				C1A9D0000000000000000002 /* SnippetGridPanel.swift in Sources */,
+				C1A9D0000000000000000012 /* CodexBarUsage.swift in Sources */,
+				C1A9D0000000000000000014 /* CodexBarUsageService.swift in Sources */,
+				C1A9D0000000000000000016 /* CodexBarUsageHeaderView.swift in Sources */,
 				EDF1B70A411D49EC87C03090 /* AlternativeMenuSearchBar.swift in Sources */,
 				18BEECEE03EB48DA8046CE39 /* MenuSearchScope.swift in Sources */,
 				FC12098A36B73A000000008A /* AlternativeMenuExtensions.swift in Sources */,
@@ -1155,6 +1170,7 @@
 				C50767032FDA7B52004EF448 /* SQLiteDataDatabase+TriggerTests.swift in Sources */,
 				C522FB992FCC019100E61800 /* PasteboardAvailableTypeTests.swift in Sources */,
 				C1A9D0000000000000000004 /* SnippetGridSectionTests.swift in Sources */,
+				C1A9D0000000000000000018 /* CodexBarUsageTests.swift in Sources */,
 				C5A900063035000100000001 /* PasteboardTypeSettingsTests.swift in Sources */,
 				C57100012FCAE00000C8F965 /* SnippetRepositoryTests.swift in Sources */,
 			);
