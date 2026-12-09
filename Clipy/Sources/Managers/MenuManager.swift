@@ -73,6 +73,7 @@ final class MenuManager: NSObject {
     @MainActor
     func setup() {
         bind()
+        snippetGridPanel.prepareUsageCache()
     }
 }
 
